@@ -1,0 +1,519 @@
+- main [ref=e2]:
+  - complementary [ref=e3]:
+    - generic [ref=e4]:
+      - generic [ref=e6]: Mode
+      - generic [ref=e7]:
+        - button "Web tech stack" [ref=e8]
+        - button "AI tech stack" [ref=e9]
+        - button "Advanced web stack" [ref=e10]
+    - generic [ref=e11]:
+      - generic [ref=e13]: Generate
+      - generic [ref=e14]:
+        - textbox "Describe the stack" [ref=e15]
+        - button "Generate stack" [ref=e16]
+    - generic [ref=e17]:
+      - generic [ref=e19]: Tools
+      - generic [ref=e20]:
+        - textbox "Filter technologies" [ref=e21]
+        - generic [ref=e22]:
+          - button "Export SVG" [ref=e23]
+          - button "Reset" [ref=e24]
+    - generic [ref=e25]:
+      - generic [ref=e27]: Sections
+      - generic [ref=e28]:
+        - link "Front end 3" [ref=e29] [cursor=pointer]:
+          - /url: "#frontend"
+          - generic [ref=e30]: Front end
+          - generic [ref=e31]: "3"
+        - link "Back end 1" [ref=e32] [cursor=pointer]:
+          - /url: "#backend"
+          - generic [ref=e33]: Back end
+          - generic [ref=e34]: "1"
+        - link "Runtime 1" [ref=e35] [cursor=pointer]:
+          - /url: "#runtime"
+          - generic [ref=e36]: Runtime
+          - generic [ref=e37]: "1"
+        - link "Package manager 1" [ref=e38] [cursor=pointer]:
+          - /url: "#package-manager"
+          - generic [ref=e39]: Package manager
+          - generic [ref=e40]: "1"
+        - link "Database 1" [ref=e41] [cursor=pointer]:
+          - /url: "#database"
+          - generic [ref=e42]: Database
+          - generic [ref=e43]: "1"
+        - link "Data access 1" [ref=e44] [cursor=pointer]:
+          - /url: "#data-access"
+          - generic [ref=e45]: Data access
+          - generic [ref=e46]: "1"
+        - link "Authentication 1" [ref=e47] [cursor=pointer]:
+          - /url: "#auth"
+          - generic [ref=e48]: Authentication
+          - generic [ref=e49]: "1"
+        - link "Frontend deploy 1" [ref=e50] [cursor=pointer]:
+          - /url: "#frontend-deploy"
+          - generic [ref=e51]: Frontend deploy
+          - generic [ref=e52]: "1"
+        - link "Backend deploy 1" [ref=e53] [cursor=pointer]:
+          - /url: "#backend-deploy"
+          - generic [ref=e54]: Backend deploy
+          - generic [ref=e55]: "1"
+        - link "Automation 1" [ref=e56] [cursor=pointer]:
+          - /url: "#automation"
+          - generic [ref=e57]: Automation
+          - generic [ref=e58]: "1"
+        - link "Testing 1" [ref=e59] [cursor=pointer]:
+          - /url: "#testing"
+          - generic [ref=e60]: Testing
+          - generic [ref=e61]: "1"
+  - generic [ref=e62]:
+    - generic [ref=e63]:
+      - generic [ref=e65]:
+        - generic [ref=e66]: Web tech stack
+        - generic [ref=e67]: 13 selected
+      - generic [ref=e68]:
+        - generic "Web tech stack" [ref=e69]:
+          - img "Web tech stack A generated technology stack graphic with grouped application layers." [ref=e70]:
+            - generic [ref=e72]: STACK ATLAS
+            - generic [ref=e73]: Web tech stack
+            - generic [ref=e74]: A tight default stack for a straightforward full-stack web application.
+            - generic [ref=e75]:
+              - generic [ref=e77]: FRONT END
+              - generic [ref=e78]: UI frameworks and styling choices.
+              - generic [ref=e79]:
+                - img [ref=e82]
+                - generic [ref=e84]: Next.js
+              - generic [ref=e85]:
+                - img [ref=e88]
+                - generic [ref=e90]: Tailwind CSS
+              - generic [ref=e91]:
+                - img [ref=e94]
+                - generic [ref=e96]: TypeScript
+            - generic [ref=e97]:
+              - generic [ref=e99]: BACK END
+              - generic [ref=e100]: API frameworks and service layers.
+              - generic [ref=e101]:
+                - img [ref=e104]
+                - generic [ref=e106]: Express
+            - generic [ref=e107]:
+              - generic [ref=e109]: RUNTIME
+              - generic [ref=e110]: What actually executes the application code.
+              - generic [ref=e111]:
+                - img [ref=e114]
+                - generic [ref=e116]: Node.js
+            - generic [ref=e117]:
+              - generic [ref=e119]: PACKAGE MANAGER
+              - generic [ref=e120]: How the repo installs and runs dependencies.
+              - generic [ref=e121]:
+                - img [ref=e124]
+                - generic [ref=e126]: npm
+            - generic [ref=e127]:
+              - generic [ref=e129]: DATABASE
+              - generic [ref=e130]: Core storage and state services.
+              - generic [ref=e131]:
+                - img [ref=e134]
+                - generic [ref=e136]: PostgreSQL
+            - generic [ref=e137]:
+              - generic [ref=e139]: DATA ACCESS
+              - generic [ref=e140]: ORMs and schema tooling around your database.
+              - generic [ref=e141]:
+                - img [ref=e144]
+                - generic [ref=e146]: Prisma
+            - generic [ref=e147]:
+              - generic [ref=e149]: AUTHENTICATION
+              - generic [ref=e150]: Identity, sessions, and user management.
+              - generic [ref=e151]:
+                - img [ref=e154]
+                - generic [ref=e156]: Clerk
+            - generic [ref=e157]:
+              - generic [ref=e159]: FRONTEND DEPLOY
+              - generic [ref=e160]: Where the client application ships.
+              - generic [ref=e161]:
+                - img [ref=e164]
+                - generic [ref=e166]: Vercel (Front end)
+            - generic [ref=e167]:
+              - generic [ref=e169]: BACKEND DEPLOY
+              - generic [ref=e170]: Where APIs, workers, or services run.
+              - generic [ref=e171]:
+                - img [ref=e174]
+                - generic [ref=e176]: Vercel (Back end)
+            - generic [ref=e177]:
+              - generic [ref=e179]: AUTOMATION
+              - generic [ref=e180]: CI, release flows, scripted browser tasks, and build orchestration.
+              - generic [ref=e181]:
+                - img [ref=e184]
+                - generic [ref=e186]: GitHub Actions
+            - generic [ref=e187]:
+              - generic [ref=e189]: TESTING
+              - generic [ref=e190]: Regression and verification tools.
+              - generic [ref=e191]:
+                - img [ref=e194]
+                - generic [ref=e196]: Vitest
+        - generic [ref=e197]:
+          - generic [ref=e198]: Next.js
+          - generic [ref=e199]: Tailwind CSS
+          - generic [ref=e200]: TypeScript
+          - generic [ref=e201]: Express
+          - generic [ref=e202]: Node.js
+          - generic [ref=e203]: npm
+          - generic [ref=e204]: PostgreSQL
+          - generic [ref=e205]: Prisma
+          - generic [ref=e206]: Clerk
+          - generic [ref=e207]: Vercel (Front end)
+          - generic [ref=e208]: Vercel (Back end)
+          - generic [ref=e209]: GitHub Actions
+          - generic [ref=e210]: Vitest
+    - generic [ref=e211]:
+      - generic [ref=e212]:
+        - generic [ref=e213]:
+          - generic [ref=e214]: Front end
+          - generic [ref=e215]: "3"
+        - generic [ref=e216]: UI frameworks and styling choices.
+      - generic [ref=e217]:
+        - generic [ref=e218]:
+          - button "Next.js Full-stack React framework." [pressed] [ref=e219]:
+            - generic [ref=e220]:
+              - img
+            - generic [ref=e221]:
+              - generic [ref=e222]: Next.js
+              - generic [ref=e223]: Full-stack React framework.
+          - button "React Client UI layer when you want less framework opinion." [ref=e224]:
+            - generic [ref=e225]:
+              - img
+            - generic [ref=e226]:
+              - generic [ref=e227]: React
+              - generic [ref=e228]: Client UI layer when you want less framework opinion.
+          - button "Vue Reactive interface framework." [ref=e229]:
+            - generic [ref=e230]:
+              - img
+            - generic [ref=e231]:
+              - generic [ref=e232]: Vue
+              - generic [ref=e233]: Reactive interface framework.
+          - button "Svelte Lean compiler-first UI framework." [ref=e234]:
+            - generic [ref=e235]:
+              - img
+            - generic [ref=e236]:
+              - generic [ref=e237]: Svelte
+              - generic [ref=e238]: Lean compiler-first UI framework.
+          - button "Astro Content-heavy front-end with island architecture." [ref=e239]:
+            - generic [ref=e240]:
+              - img
+            - generic [ref=e241]:
+              - generic [ref=e242]: Astro
+              - generic [ref=e243]: Content-heavy front-end with island architecture.
+          - button "Remix Server-centric React application model." [ref=e244]:
+            - generic [ref=e245]:
+              - img
+            - generic [ref=e246]:
+              - generic [ref=e247]: Remix
+              - generic [ref=e248]: Server-centric React application model.
+          - button "Tailwind CSS Utility-driven styling workflow." [pressed] [ref=e249]:
+            - generic [ref=e250]:
+              - img
+            - generic [ref=e251]:
+              - generic [ref=e252]: Tailwind CSS
+              - generic [ref=e253]: Utility-driven styling workflow.
+          - button "TypeScript Static typing across the app surface." [pressed] [ref=e254]:
+            - generic [ref=e255]:
+              - img
+            - generic [ref=e256]:
+              - generic [ref=e257]: TypeScript
+              - generic [ref=e258]: Static typing across the app surface.
+        - separator [ref=e259]
+    - generic [ref=e260]:
+      - generic [ref=e261]:
+        - generic [ref=e262]:
+          - generic [ref=e263]: Back end
+          - generic [ref=e264]: "1"
+        - generic [ref=e265]: API frameworks and service layers.
+      - generic [ref=e266]:
+        - generic [ref=e267]:
+          - button "Express Straightforward REST and middleware server." [pressed] [ref=e268]:
+            - generic [ref=e269]:
+              - img
+            - generic [ref=e270]:
+              - generic [ref=e271]: Express
+              - generic [ref=e272]: Straightforward REST and middleware server.
+          - button "NestJS Structured service architecture for larger back ends." [ref=e273]:
+            - generic [ref=e274]:
+              - img
+            - generic [ref=e275]:
+              - generic [ref=e276]: NestJS
+              - generic [ref=e277]: Structured service architecture for larger back ends.
+          - button "Fastify Performance-oriented API framework." [ref=e278]:
+            - generic [ref=e279]:
+              - img
+            - generic [ref=e280]:
+              - generic [ref=e281]: Fastify
+              - generic [ref=e282]: Performance-oriented API framework.
+          - button "Hono Small edge-friendly framework for APIs and workers." [ref=e283]:
+            - generic [ref=e284]:
+              - img
+            - generic [ref=e285]:
+              - generic [ref=e286]: Hono
+              - generic [ref=e287]: Small edge-friendly framework for APIs and workers.
+          - button "Django Python backend with batteries included." [ref=e288]:
+            - generic [ref=e289]:
+              - img
+            - generic [ref=e290]:
+              - generic [ref=e291]: Django
+              - generic [ref=e292]: Python backend with batteries included.
+          - button "Go Compiled services with simple concurrency." [ref=e293]:
+            - generic [ref=e294]:
+              - img
+            - generic [ref=e295]:
+              - generic [ref=e296]: Go
+              - generic [ref=e297]: Compiled services with simple concurrency.
+        - separator [ref=e298]
+    - generic [ref=e299]:
+      - generic [ref=e300]:
+        - generic [ref=e301]:
+          - generic [ref=e302]: Runtime
+          - generic [ref=e303]: "1"
+        - generic [ref=e304]: What actually executes the application code.
+      - generic [ref=e305]:
+        - generic [ref=e306]:
+          - button "Node.js Default JavaScript runtime for servers and tooling." [pressed] [ref=e307]:
+            - generic [ref=e308]:
+              - img
+            - generic [ref=e309]:
+              - generic [ref=e310]: Node.js
+              - generic [ref=e311]: Default JavaScript runtime for servers and tooling.
+          - button "Bun Fast JS runtime with integrated toolchain." [ref=e312]:
+            - generic [ref=e313]:
+              - img
+            - generic [ref=e314]:
+              - generic [ref=e315]: Bun
+              - generic [ref=e316]: Fast JS runtime with integrated toolchain.
+          - button "Deno Secure runtime with first-party TypeScript ergonomics." [ref=e317]:
+            - generic [ref=e318]:
+              - img
+            - generic [ref=e319]:
+              - generic [ref=e320]: Deno
+              - generic [ref=e321]: Secure runtime with first-party TypeScript ergonomics.
+        - separator [ref=e322]
+    - generic [ref=e323]:
+      - generic [ref=e324]:
+        - generic [ref=e325]:
+          - generic [ref=e326]: Package manager
+          - generic [ref=e327]: "1"
+        - generic [ref=e328]: How the repo installs and runs dependencies.
+      - generic [ref=e329]:
+        - generic [ref=e330]:
+          - button "npm The default package manager for Node projects." [pressed] [ref=e331]:
+            - generic [ref=e332]:
+              - img
+            - generic [ref=e333]:
+              - generic [ref=e334]: npm
+              - generic [ref=e335]: The default package manager for Node projects.
+          - button "pnpm Fast, space-efficient installs for larger repos." [ref=e336]:
+            - generic [ref=e337]:
+              - img
+            - generic [ref=e338]:
+              - generic [ref=e339]: pnpm
+              - generic [ref=e340]: Fast, space-efficient installs for larger repos.
+          - button "Yarn Alternative package manager with workspace support." [ref=e341]:
+            - generic [ref=e342]:
+              - img
+            - generic [ref=e343]:
+              - generic [ref=e344]: Yarn
+              - generic [ref=e345]: Alternative package manager with workspace support.
+          - button "Bun PM Use Bun as the package manager layer as well." [ref=e346]:
+            - generic [ref=e347]:
+              - img
+            - generic [ref=e348]:
+              - generic [ref=e349]: Bun PM
+              - generic [ref=e350]: Use Bun as the package manager layer as well.
+        - separator [ref=e351]
+    - generic [ref=e352]:
+      - generic [ref=e353]:
+        - generic [ref=e354]:
+          - generic [ref=e355]: Database
+          - generic [ref=e356]: "1"
+        - generic [ref=e357]: Core storage and state services.
+      - generic [ref=e358]:
+        - generic [ref=e359]:
+          - button "PostgreSQL Reliable relational data core." [pressed] [ref=e360]:
+            - generic [ref=e361]:
+              - img
+            - generic [ref=e362]:
+              - generic [ref=e363]: PostgreSQL
+              - generic [ref=e364]: Reliable relational data core.
+          - button "MySQL Traditional relational database option." [ref=e365]:
+            - generic [ref=e366]:
+              - img
+            - generic [ref=e367]:
+              - generic [ref=e368]: MySQL
+              - generic [ref=e369]: Traditional relational database option.
+          - button "MongoDB Flexible document data model." [ref=e370]:
+            - generic [ref=e371]:
+              - img
+            - generic [ref=e372]:
+              - generic [ref=e373]: MongoDB
+              - generic [ref=e374]: Flexible document data model.
+          - button "Supabase Managed Postgres plus auth and storage." [ref=e375]:
+            - generic [ref=e376]:
+              - img
+            - generic [ref=e377]:
+              - generic [ref=e378]: Supabase
+              - generic [ref=e379]: Managed Postgres plus auth and storage.
+          - button "Firebase Managed backend services with realtime options." [ref=e380]:
+            - generic [ref=e381]:
+              - img
+            - generic [ref=e382]:
+              - generic [ref=e383]: Firebase
+              - generic [ref=e384]: Managed backend services with realtime options.
+        - separator [ref=e385]
+    - generic [ref=e386]:
+      - generic [ref=e387]:
+        - generic [ref=e388]:
+          - generic [ref=e389]: Data access
+          - generic [ref=e390]: "1"
+        - generic [ref=e391]: ORMs and schema tooling around your database.
+      - generic [ref=e392]:
+        - generic [ref=e393]:
+          - button "Prisma Schema-first ORM and type-safe queries." [pressed] [ref=e394]:
+            - generic [ref=e395]:
+              - img
+            - generic [ref=e396]:
+              - generic [ref=e397]: Prisma
+              - generic [ref=e398]: Schema-first ORM and type-safe queries.
+          - button "Drizzle SQL-first ORM with lightweight typing." [ref=e399]:
+            - generic [ref=e400]:
+              - img
+            - generic [ref=e401]:
+              - generic [ref=e402]: Drizzle
+              - generic [ref=e403]: SQL-first ORM with lightweight typing.
+        - separator [ref=e404]
+    - generic [ref=e405]:
+      - generic [ref=e406]:
+        - generic [ref=e407]:
+          - generic [ref=e408]: Authentication
+          - generic [ref=e409]: "1"
+        - generic [ref=e410]: Identity, sessions, and user management.
+      - generic [ref=e411]:
+        - generic [ref=e412]:
+          - button "Clerk Quick user management and auth flows." [pressed] [ref=e413]:
+            - generic [ref=e414]:
+              - img
+            - generic [ref=e415]:
+              - generic [ref=e416]: Clerk
+              - generic [ref=e417]: Quick user management and auth flows.
+          - button "Auth0 Enterprise-friendly identity provider." [ref=e418]:
+            - generic [ref=e419]:
+              - img
+            - generic [ref=e420]:
+              - generic [ref=e421]: Auth0
+              - generic [ref=e422]: Enterprise-friendly identity provider.
+        - separator [ref=e423]
+    - generic [ref=e424]:
+      - generic [ref=e425]:
+        - generic [ref=e426]:
+          - generic [ref=e427]: Frontend deploy
+          - generic [ref=e428]: "1"
+        - generic [ref=e429]: Where the client application ships.
+      - generic [ref=e430]:
+        - generic [ref=e431]:
+          - button "Vercel (Front end) Ship the UI on Vercel." [pressed] [ref=e432]:
+            - generic [ref=e433]:
+              - img
+            - generic [ref=e434]:
+              - generic [ref=e435]: Vercel (Front end)
+              - generic [ref=e436]: Ship the UI on Vercel.
+          - button "Netlify Static-first frontend hosting." [ref=e437]:
+            - generic [ref=e438]:
+              - img
+            - generic [ref=e439]:
+              - generic [ref=e440]: Netlify
+              - generic [ref=e441]: Static-first frontend hosting.
+          - button "Cloudflare Pages Frontend hosting closer to the edge." [ref=e442]:
+            - generic [ref=e443]:
+              - img
+            - generic [ref=e444]:
+              - generic [ref=e445]: Cloudflare Pages
+              - generic [ref=e446]: Frontend hosting closer to the edge.
+        - separator [ref=e447]
+    - generic [ref=e448]:
+      - generic [ref=e449]:
+        - generic [ref=e450]:
+          - generic [ref=e451]: Backend deploy
+          - generic [ref=e452]: "1"
+        - generic [ref=e453]: Where APIs, workers, or services run.
+      - generic [ref=e454]:
+        - generic [ref=e455]:
+          - button "Vercel (Back end) Run route handlers or serverless APIs on Vercel." [pressed] [ref=e456]:
+            - generic [ref=e457]:
+              - img
+            - generic [ref=e458]:
+              - generic [ref=e459]: Vercel (Back end)
+              - generic [ref=e460]: Run route handlers or serverless APIs on Vercel.
+          - button "Railway Managed backend deploys with database-friendly workflows." [ref=e461]:
+            - generic [ref=e462]:
+              - img
+            - generic [ref=e463]:
+              - generic [ref=e464]: Railway
+              - generic [ref=e465]: Managed backend deploys with database-friendly workflows.
+          - button "Render Managed web service deployment." [ref=e466]:
+            - generic [ref=e467]:
+              - img
+            - generic [ref=e468]:
+              - generic [ref=e469]: Render
+              - generic [ref=e470]: Managed web service deployment.
+          - button "Fly.io Global app deployment with VM-style control." [ref=e471]:
+            - generic [ref=e472]:
+              - img
+            - generic [ref=e473]:
+              - generic [ref=e474]: Fly.io
+              - generic [ref=e475]: Global app deployment with VM-style control.
+        - separator [ref=e476]
+    - generic [ref=e477]:
+      - generic [ref=e478]:
+        - generic [ref=e479]:
+          - generic [ref=e480]: Automation
+          - generic [ref=e481]: "1"
+        - generic [ref=e482]: CI, release flows, scripted browser tasks, and build orchestration.
+      - generic [ref=e483]:
+        - generic [ref=e484]:
+          - button "GitHub Actions CI, release, and repo automation." [pressed] [ref=e485]:
+            - generic [ref=e486]:
+              - img
+            - generic [ref=e487]:
+              - generic [ref=e488]: GitHub Actions
+              - generic [ref=e489]: CI, release, and repo automation.
+          - button "Turborepo Task pipelines and monorepo caching." [ref=e490]:
+            - generic [ref=e491]:
+              - img
+            - generic [ref=e492]:
+              - generic [ref=e493]: Turborepo
+              - generic [ref=e494]: Task pipelines and monorepo caching.
+          - button "Playwright (Automation) Browser automation for smoke jobs, scripts, and flows." [ref=e495]:
+            - generic [ref=e496]:
+              - img
+            - generic [ref=e497]:
+              - generic [ref=e498]: Playwright (Automation)
+              - generic [ref=e499]: Browser automation for smoke jobs, scripts, and flows.
+        - separator [ref=e500]
+    - generic [ref=e501]:
+      - generic [ref=e502]:
+        - generic [ref=e503]:
+          - generic [ref=e504]: Testing
+          - generic [ref=e505]: "1"
+        - generic [ref=e506]: Regression and verification tools.
+      - generic [ref=e508]:
+        - button "Playwright (Testing) End-to-end browser regression coverage." [ref=e509]:
+          - generic [ref=e510]:
+            - img
+          - generic [ref=e511]:
+            - generic [ref=e512]: Playwright (Testing)
+            - generic [ref=e513]: End-to-end browser regression coverage.
+        - button "Cypress Interactive browser testing." [ref=e514]:
+          - generic [ref=e515]:
+            - img
+          - generic [ref=e516]:
+            - generic [ref=e517]: Cypress
+            - generic [ref=e518]: Interactive browser testing.
+        - button "Vitest Fast unit and integration tests for TS apps." [pressed] [ref=e519]:
+          - generic [ref=e520]:
+            - img
+          - generic [ref=e521]:
+            - generic [ref=e522]: Vitest
+            - generic [ref=e523]: Fast unit and integration tests for TS apps.

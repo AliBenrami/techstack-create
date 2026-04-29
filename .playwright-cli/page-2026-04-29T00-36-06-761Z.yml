@@ -1,0 +1,281 @@
+- generic [active] [ref=e1]:
+  - main [ref=e2]:
+    - generic [ref=e3]:
+      - generic [ref=e4]:
+        - paragraph [ref=e5]: Stack Atlas
+        - heading "Build a clean visual stack for web products, AI apps, and heavier full-stack systems." [level=1] [ref=e6]
+        - paragraph [ref=e7]: "This stays intentionally simple: choose a project mode, toggle technologies, and export a polished stack graphic. The AI tab is optional and can draft a starter recommendation with Gemini when a key is configured."
+      - generic [ref=e8]:
+        - generic [ref=e9]:
+          - generic [ref=e10]: "8"
+          - paragraph [ref=e11]: selected tools
+        - generic [ref=e12]:
+          - generic [ref=e13]: "6"
+          - paragraph [ref=e14]: active layers
+        - generic [ref=e15]:
+          - generic [ref=e16]: "3"
+          - paragraph [ref=e17]: project modes
+    - generic [ref=e18]:
+      - generic [ref=e19]:
+        - generic [ref=e20]:
+          - generic [ref=e21]:
+            - paragraph [ref=e22]: Project mode
+            - heading "Choose the shape of the build." [level=2] [ref=e23]
+          - paragraph [ref=e24]: Core layers for shipping a standard full-stack web application.
+        - generic [ref=e25]:
+          - button "Web tech stack Core layers for shipping a standard full-stack web application." [ref=e26] [cursor=pointer]:
+            - strong [ref=e27]: Web tech stack
+            - generic [ref=e28]: Core layers for shipping a standard full-stack web application.
+          - button "AI tech stack Opinionated layers for products that need models, orchestration, and retrieval." [ref=e29] [cursor=pointer]:
+            - strong [ref=e30]: AI tech stack
+            - generic [ref=e31]: Opinionated layers for products that need models, orchestration, and retrieval.
+          - button "Advanced web stack Adds CI, observability, AI, and platform layers for broader product teams." [ref=e32] [cursor=pointer]:
+            - strong [ref=e33]: Advanced web stack
+            - generic [ref=e34]: Adds CI, observability, AI, and platform layers for broader product teams.
+        - generic [ref=e35]:
+          - generic [ref=e36]:
+            - generic [ref=e37]:
+              - paragraph [ref=e38]: AI starter
+              - heading "Describe what you want to build." [level=3] [ref=e39]
+            - button "Generate stack" [ref=e40] [cursor=pointer]
+          - 'textbox "Example: A multi-tenant SaaS for AI customer support with auth, analytics, CI, and safe deployment." [ref=e41]'
+          - paragraph [ref=e42]: Pick technologies directly or let AI produce a starter stack.
+        - generic [ref=e43]:
+          - textbox "Filter technologies" [ref=e44]
+          - button "Export SVG" [ref=e45] [cursor=pointer]
+        - generic [ref=e46]:
+          - generic [ref=e47]:
+            - generic [ref=e48]:
+              - generic [ref=e49]:
+                - heading "Front end" [level=3] [ref=e50]
+                - paragraph [ref=e51]: The client-facing framework and interface foundation.
+              - generic [ref=e52]: 3 selected
+            - generic [ref=e53]:
+              - button "Next.js Full-stack React framework." [pressed] [ref=e54] [cursor=pointer]:
+                - img [ref=e56]
+                - generic [ref=e58]:
+                  - strong [ref=e59]: Next.js
+                  - generic [ref=e60]: Full-stack React framework.
+              - button "React Flexible component UI layer." [ref=e61] [cursor=pointer]:
+                - img [ref=e63]
+                - generic [ref=e65]:
+                  - strong [ref=e66]: React
+                  - generic [ref=e67]: Flexible component UI layer.
+              - button "Vue Approachable reactive UI framework." [ref=e68] [cursor=pointer]:
+                - img [ref=e70]
+                - generic [ref=e72]:
+                  - strong [ref=e73]: Vue
+                  - generic [ref=e74]: Approachable reactive UI framework.
+              - button "Svelte Lean UI compilation model." [ref=e75] [cursor=pointer]:
+                - img [ref=e77]
+                - generic [ref=e79]:
+                  - strong [ref=e80]: Svelte
+                  - generic [ref=e81]: Lean UI compilation model.
+              - button "Tailwind CSS Utility-first styling system." [pressed] [ref=e82] [cursor=pointer]:
+                - img [ref=e84]
+                - generic [ref=e86]:
+                  - strong [ref=e87]: Tailwind CSS
+                  - generic [ref=e88]: Utility-first styling system.
+              - button "TypeScript Static typing across the app." [pressed] [ref=e89] [cursor=pointer]:
+                - img [ref=e91]
+                - generic [ref=e93]:
+                  - strong [ref=e94]: TypeScript
+                  - generic [ref=e95]: Static typing across the app.
+          - generic [ref=e96]:
+            - generic [ref=e97]:
+              - generic [ref=e98]:
+                - heading "Back end" [level=3] [ref=e99]
+                - paragraph [ref=e100]: Your API layer, app server, or service framework.
+              - generic [ref=e101]: 1 selected
+            - generic [ref=e102]:
+              - button "Node.js General-purpose JavaScript runtime." [pressed] [ref=e103] [cursor=pointer]:
+                - img [ref=e105]
+                - generic [ref=e107]:
+                  - strong [ref=e108]: Node.js
+                  - generic [ref=e109]: General-purpose JavaScript runtime.
+              - button "Express Minimal API server layer." [ref=e110] [cursor=pointer]:
+                - img [ref=e112]
+                - generic [ref=e114]:
+                  - strong [ref=e115]: Express
+                  - generic [ref=e116]: Minimal API server layer.
+              - button "NestJS Structured server framework." [ref=e117] [cursor=pointer]:
+                - img [ref=e119]
+                - generic [ref=e121]:
+                  - strong [ref=e122]: NestJS
+                  - generic [ref=e123]: Structured server framework.
+              - button "Fastify High-performance JSON APIs." [ref=e124] [cursor=pointer]:
+                - img [ref=e126]
+                - generic [ref=e128]:
+                  - strong [ref=e129]: Fastify
+                  - generic [ref=e130]: High-performance JSON APIs.
+              - button "Django Batteries-included Python backend." [ref=e131] [cursor=pointer]:
+                - img [ref=e133]
+                - generic [ref=e135]:
+                  - strong [ref=e136]: Django
+                  - generic [ref=e137]: Batteries-included Python backend.
+              - button "Go Simple services with strong concurrency." [ref=e138] [cursor=pointer]:
+                - img [ref=e140]
+                - generic [ref=e142]:
+                  - strong [ref=e143]: Go
+                  - generic [ref=e144]: Simple services with strong concurrency.
+          - generic [ref=e145]:
+            - generic [ref=e146]:
+              - generic [ref=e147]:
+                - heading "Database" [level=3] [ref=e148]
+                - paragraph [ref=e149]: Primary state, caching, and managed data services.
+              - generic [ref=e150]: 1 selected
+            - generic [ref=e151]:
+              - button "PostgreSQL Reliable relational core." [pressed] [ref=e152] [cursor=pointer]:
+                - img [ref=e154]
+                - generic [ref=e156]:
+                  - strong [ref=e157]: PostgreSQL
+                  - generic [ref=e158]: Reliable relational core.
+              - button "MySQL Classic relational database." [ref=e159] [cursor=pointer]:
+                - img [ref=e161]
+                - generic [ref=e163]:
+                  - strong [ref=e164]: MySQL
+                  - generic [ref=e165]: Classic relational database.
+              - button "MongoDB Document database for flexible schemas." [ref=e166] [cursor=pointer]:
+                - img [ref=e168]
+                - generic [ref=e170]:
+                  - strong [ref=e171]: MongoDB
+                  - generic [ref=e172]: Document database for flexible schemas.
+              - button "Supabase Managed Postgres with auth and storage." [ref=e173] [cursor=pointer]:
+                - img [ref=e175]
+                - generic [ref=e177]:
+                  - strong [ref=e178]: Supabase
+                  - generic [ref=e179]: Managed Postgres with auth and storage.
+              - button "Firebase Managed app backend and auth." [ref=e180] [cursor=pointer]:
+                - img [ref=e182]
+                - generic [ref=e184]:
+                  - strong [ref=e185]: Firebase
+                  - generic [ref=e186]: Managed app backend and auth.
+          - generic [ref=e187]:
+            - generic [ref=e188]:
+              - generic [ref=e189]:
+                - heading "Authentication" [level=3] [ref=e190]
+                - paragraph [ref=e191]: Sign-in, roles, and identity providers.
+              - generic [ref=e192]: 1 selected
+            - generic [ref=e193]:
+              - button "Clerk Fast auth and user management." [pressed] [ref=e194] [cursor=pointer]:
+                - img [ref=e196]
+                - generic [ref=e198]:
+                  - strong [ref=e199]: Clerk
+                  - generic [ref=e200]: Fast auth and user management.
+              - button "Auth0 Enterprise identity platform." [ref=e201] [cursor=pointer]:
+                - img [ref=e203]
+                - generic [ref=e205]:
+                  - strong [ref=e206]: Auth0
+                  - generic [ref=e207]: Enterprise identity platform.
+          - generic [ref=e208]:
+            - generic [ref=e209]:
+              - generic [ref=e210]:
+                - heading "Deployment layer" [level=3] [ref=e211]
+                - paragraph [ref=e212]: Hosting, edge runtimes, and container options.
+              - generic [ref=e213]: 1 selected
+            - generic [ref=e214]:
+              - button "Vercel Fast deployment for frontend-led apps." [pressed] [ref=e215] [cursor=pointer]:
+                - img [ref=e217]
+                - generic [ref=e219]:
+                  - strong [ref=e220]: Vercel
+                  - generic [ref=e221]: Fast deployment for frontend-led apps.
+              - button "Netlify Hosted frontend platform." [ref=e222] [cursor=pointer]:
+                - img [ref=e224]
+                - generic [ref=e226]:
+                  - strong [ref=e227]: Netlify
+                  - generic [ref=e228]: Hosted frontend platform.
+              - button "Cloudflare Edge delivery and global networking." [ref=e229] [cursor=pointer]:
+                - img [ref=e231]
+                - generic [ref=e233]:
+                  - strong [ref=e234]: Cloudflare
+                  - generic [ref=e235]: Edge delivery and global networking.
+          - generic [ref=e236]:
+            - generic [ref=e237]:
+              - generic [ref=e238]:
+                - heading "CI/CD and testing" [level=3] [ref=e239]
+                - paragraph [ref=e240]: Automation, release confidence, and end-to-end checks.
+              - generic [ref=e241]: 1 selected
+            - generic [ref=e242]:
+              - button "GitHub Actions Popular CI for apps and repos." [pressed] [ref=e243] [cursor=pointer]:
+                - img [ref=e245]
+                - generic [ref=e247]:
+                  - strong [ref=e248]: GitHub Actions
+                  - generic [ref=e249]: Popular CI for apps and repos.
+              - button "Playwright End-to-end browser coverage." [ref=e250] [cursor=pointer]:
+                - img [ref=e252]
+                - generic [ref=e254]:
+                  - strong [ref=e255]: Playwright
+                  - generic [ref=e256]: End-to-end browser coverage.
+              - button "Cypress Interactive end-to-end testing." [ref=e257] [cursor=pointer]:
+                - img [ref=e259]
+                - generic [ref=e261]:
+                  - strong [ref=e262]: Cypress
+                  - generic [ref=e263]: Interactive end-to-end testing.
+              - button "Vitest Fast unit tests for TS apps." [ref=e264] [cursor=pointer]:
+                - img [ref=e266]
+                - generic [ref=e268]:
+                  - strong [ref=e269]: Vitest
+                  - generic [ref=e270]: Fast unit tests for TS apps.
+      - complementary [ref=e271]:
+        - generic [ref=e272]:
+          - generic [ref=e273]:
+            - paragraph [ref=e274]: Live stack image
+            - heading "Web tech stack" [level=2] [ref=e275]
+          - generic [ref=e276]: SVG export ready
+        - img "Web tech stack A generated technology stack graphic with grouped application layers." [ref=e278]:
+          - generic [ref=e282]: STACK ATLAS
+          - generic [ref=e283]: Web tech stack
+          - generic [ref=e284]: Core layers for shipping a standard full-stack web application.
+          - generic [ref=e285]:
+            - generic [ref=e287]: FRONT END
+            - generic [ref=e288]: The client-facing framework and interface foundation.
+            - generic [ref=e289]:
+              - img [ref=e292]
+              - generic [ref=e294]: Next.js
+            - generic [ref=e295]:
+              - img [ref=e298]
+              - generic [ref=e300]: TypeScript
+            - generic [ref=e301]:
+              - img [ref=e304]
+              - generic [ref=e306]: Tailwind CSS
+          - generic [ref=e307]:
+            - generic [ref=e309]: BACK END
+            - generic [ref=e310]: Your API layer, app server, or service framework.
+            - generic [ref=e311]:
+              - img [ref=e314]
+              - generic [ref=e316]: Node.js
+          - generic [ref=e317]:
+            - generic [ref=e319]: DATABASE
+            - generic [ref=e320]: Primary state, caching, and managed data services.
+            - generic [ref=e321]:
+              - img [ref=e324]
+              - generic [ref=e326]: PostgreSQL
+          - generic [ref=e327]:
+            - generic [ref=e329]: AUTHENTICATION
+            - generic [ref=e330]: Sign-in, roles, and identity providers.
+            - generic [ref=e331]:
+              - img [ref=e334]
+              - generic [ref=e336]: Clerk
+          - generic [ref=e337]:
+            - generic [ref=e339]: DEPLOYMENT LAYER
+            - generic [ref=e340]: Hosting, edge runtimes, and container options.
+            - generic [ref=e341]:
+              - img [ref=e344]
+              - generic [ref=e346]: Vercel
+          - generic [ref=e347]:
+            - generic [ref=e349]: CI/CD AND TESTING
+            - generic [ref=e350]: Automation, release confidence, and end-to-end checks.
+            - generic [ref=e351]:
+              - img [ref=e354]
+              - generic [ref=e356]: GitHub Actions
+        - generic [ref=e357]:
+          - generic [ref=e360]: Next.js
+          - generic [ref=e363]: TypeScript
+          - generic [ref=e366]: Tailwind CSS
+          - generic [ref=e369]: Node.js
+          - generic [ref=e372]: PostgreSQL
+          - generic [ref=e375]: Clerk
+          - generic [ref=e378]: Vercel
+          - generic [ref=e381]: GitHub Actions
+  - button "Open Next.js Dev Tools" [ref=e387] [cursor=pointer]:
+    - img [ref=e388]
