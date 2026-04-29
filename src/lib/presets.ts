@@ -1,0 +1,655 @@
+import {
+  type ProjectModeId,
+  type TechnologyId,
+} from "./stack-data";
+
+export type PresetGroupId = "web" | "ai" | "ml" | "apis" | "your-own";
+
+export type PresetGroup = {
+  id: PresetGroupId;
+  name: string;
+  description: string;
+  hint: string;
+  defaultMode: ProjectModeId;
+};
+
+export type Preset = {
+  id: string;
+  parentId: PresetGroupId;
+  name: string;
+  blurb: string;
+  mode: ProjectModeId;
+  techIds: TechnologyId[];
+  /**
+   * Optional supplementary copy shown in dialogs (e.g. why these picks).
+   * Kept short here; the DB-backed Phase 3 will replace this with rationales-table content.
+   */
+  rationale?: string;
+};
+
+export const PRESET_GROUPS: PresetGroup[] = [
+  {
+    id: "web",
+    name: "Web app",
+    description: "Production websites, dashboards, and storefronts.",
+    hint: "SSR + DB + auth",
+    defaultMode: "web-basic",
+  },
+  {
+    id: "ai",
+    name: "AI",
+    description: "LLM-powered apps, agents, and retrieval pipelines.",
+    hint: "LLM + vector",
+    defaultMode: "ai-stack",
+  },
+  {
+    id: "ml",
+    name: "ML",
+    description: "PyTorch training, fine-tuning, and inference serving.",
+    hint: "Python + GPU",
+    defaultMode: "ai-stack",
+  },
+  {
+    id: "apis",
+    name: "API",
+    description: "Backend-only services: REST, GraphQL, tRPC, webhooks.",
+    hint: "Stateless services",
+    defaultMode: "web-basic",
+  },
+  {
+    id: "your-own",
+    name: "Your own",
+    description: "Cycle through starter shuffles or build from scratch.",
+    hint: "Custom",
+    defaultMode: "blank-slate",
+  },
+];
+
+export const PRESET_GROUP_MAP = Object.fromEntries(
+  PRESET_GROUPS.map((group) => [group.id, group]),
+) as Record<PresetGroupId, PresetGroup>;
+
+export const PRESETS: Preset[] = [
+  // ===== WEB =====
+  {
+    id: "payments-saas",
+    parentId: "web",
+    name: "Payments SaaS",
+    blurb: "Subscription web app with Stripe, auth, dashboard, and observability.",
+    mode: "web-advanced",
+    rationale:
+      "Hono on Vercel keeps the API edge-light, Drizzle + Postgres covers billing tables, and Clerk + Stripe ship the recurring-revenue workflow.",
+    techIds: [
+      "nextjs",
+      "tailwind",
+      "typescript",
+      "hono",
+      "node-runtime",
+      "pnpm",
+      "postgres",
+      "drizzle",
+      "clerk",
+      "trpc",
+      "vercel-frontend",
+      "vercel-backend",
+      "github-actions",
+      "playwright-testing",
+      "stripe",
+      "sentry",
+      "posthog",
+    ],
+  },
+  {
+    id: "news-blog",
+    parentId: "web",
+    name: "News & blog",
+    blurb: "Content-forward site with structured CMS, RSS-ready, and lightning fast.",
+    mode: "web-basic",
+    rationale:
+      "Astro renders mostly-static pages, Sanity owns editorial workflow, and Postgres/Drizzle handle subscribers and comments.",
+    techIds: [
+      "astro",
+      "tailwind",
+      "typescript",
+      "sanity",
+      "postgres",
+      "drizzle",
+      "vercel-frontend",
+      "github-actions",
+      "posthog",
+      "google-analytics",
+    ],
+  },
+  {
+    id: "marketing-site",
+    parentId: "web",
+    name: "Marketing site",
+    blurb: "Landing pages, blog, and lead capture with a headless CMS.",
+    mode: "web-basic",
+    rationale:
+      "Astro is the smallest fast path for marketing; Contentful keeps content separate from code; Vercel handles previews.",
+    techIds: [
+      "astro",
+      "tailwind",
+      "typescript",
+      "contentful",
+      "vercel-frontend",
+      "github-actions",
+      "google-analytics",
+    ],
+  },
+  {
+    id: "ecommerce",
+    parentId: "web",
+    name: "E-commerce",
+    blurb: "Storefront with search, media, checkout, and analytics.",
+    mode: "web-advanced",
+    rationale:
+      "Algolia for search, Cloudinary for media transforms, Stripe for checkout. Drizzle keeps the order schema explicit.",
+    techIds: [
+      "nextjs",
+      "tailwind",
+      "typescript",
+      "hono",
+      "node-runtime",
+      "pnpm",
+      "postgres",
+      "drizzle",
+      "redis",
+      "clerk",
+      "algolia",
+      "cloudinary",
+      "stripe",
+      "vercel-frontend",
+      "vercel-backend",
+      "github-actions",
+      "playwright-testing",
+      "sentry",
+      "posthog",
+    ],
+  },
+  {
+    id: "dashboard",
+    parentId: "web",
+    name: "SaaS dashboard",
+    blurb: "Authenticated app with tRPC, charts, and feature flags.",
+    mode: "web-basic",
+    rationale:
+      "tRPC removes the API boilerplate, Clerk owns sessions, PostHog handles flags + analytics in one tool.",
+    techIds: [
+      "nextjs",
+      "tailwind",
+      "typescript",
+      "trpc",
+      "node-runtime",
+      "pnpm",
+      "postgres",
+      "drizzle",
+      "clerk",
+      "vercel-frontend",
+      "github-actions",
+      "vitest",
+      "sentry",
+      "posthog",
+    ],
+  },
+  {
+    id: "social-feed",
+    parentId: "web",
+    name: "Social feed",
+    blurb: "Feed-driven product with media uploads and live updates.",
+    mode: "web-advanced",
+    rationale:
+      "Redis for fanout, Cloudinary for image pipelines, Hono for an edge-friendly API, Postgres for the source of truth.",
+    techIds: [
+      "nextjs",
+      "tailwind",
+      "typescript",
+      "hono",
+      "node-runtime",
+      "pnpm",
+      "postgres",
+      "redis",
+      "drizzle",
+      "clerk",
+      "cloudinary",
+      "vercel-frontend",
+      "vercel-backend",
+      "github-actions",
+      "sentry",
+      "posthog",
+    ],
+  },
+
+  // ===== AI =====
+  {
+    id: "langchain-chatbot",
+    parentId: "ai",
+    name: "LangChain chatbot",
+    blurb: "Multi-turn chatbot with memory, tools, and a vector store.",
+    mode: "ai-stack",
+    rationale:
+      "LangChain orchestrates the loop, Gemini drives generation, Qdrant stores embeddings, Drizzle persists chat history.",
+    techIds: [
+      "nextjs",
+      "tailwind",
+      "typescript",
+      "hono",
+      "node-runtime",
+      "pnpm",
+      "postgres",
+      "drizzle",
+      "clerk",
+      "gemini",
+      "langchain",
+      "qdrant",
+      "vercel-frontend",
+      "vercel-backend",
+      "github-actions",
+      "sentry",
+      "posthog",
+    ],
+  },
+  {
+    id: "rag-knowledge-base",
+    parentId: "ai",
+    name: "RAG knowledge base",
+    blurb: "Document QA with hybrid search, citations, and feedback loops.",
+    mode: "ai-stack",
+    rationale:
+      "Supabase + pgvector keeps vectors next to relational metadata; OpenAI embeds; LangChain handles retrieval and re-ranking.",
+    techIds: [
+      "nextjs",
+      "tailwind",
+      "typescript",
+      "hono",
+      "node-runtime",
+      "pnpm",
+      "postgres",
+      "supabase",
+      "drizzle",
+      "clerk",
+      "openai",
+      "langchain",
+      "cloudinary",
+      "vercel-frontend",
+      "railway-backend",
+      "github-actions",
+      "sentry",
+      "posthog",
+    ],
+  },
+  {
+    id: "agentic-workflow",
+    parentId: "ai",
+    name: "Agentic workflow",
+    blurb: "Long-running autonomous agent with tool use and durable runs.",
+    mode: "ai-stack",
+    rationale:
+      "Anthropic for tool-use heavy tasks, FastAPI for the Python tool runtime, Qdrant for memory, Railway for always-on workers.",
+    techIds: [
+      "nextjs",
+      "tailwind",
+      "typescript",
+      "fastapi",
+      "node-runtime",
+      "pnpm",
+      "postgres",
+      "drizzle",
+      "rabbitmq",
+      "anthropic",
+      "langchain",
+      "qdrant",
+      "vercel-frontend",
+      "railway-backend",
+      "github-actions",
+      "sentry",
+      "posthog",
+    ],
+  },
+  {
+    id: "vision-pipeline",
+    parentId: "ai",
+    name: "Vision pipeline",
+    blurb: "Image-in / structured-out: classify, caption, or extract.",
+    mode: "ai-stack",
+    rationale:
+      "FastAPI hosts the vision model server, Hugging Face provides weights, Cloudinary stores inputs and CDN outputs.",
+    techIds: [
+      "nextjs",
+      "tailwind",
+      "typescript",
+      "fastapi",
+      "postgres",
+      "drizzle",
+      "huggingface",
+      "cloudinary",
+      "vercel-frontend",
+      "render-backend",
+      "docker",
+      "github-actions",
+      "sentry",
+    ],
+  },
+  {
+    id: "voice-agent",
+    parentId: "ai",
+    name: "Voice agent",
+    blurb: "Realtime voice IO with low-latency streaming.",
+    mode: "ai-stack",
+    rationale:
+      "OpenAI handles speech-to-speech; Hono on edge runtime keeps round-trips short; Postgres logs sessions.",
+    techIds: [
+      "nextjs",
+      "tailwind",
+      "typescript",
+      "hono",
+      "node-runtime",
+      "postgres",
+      "drizzle",
+      "redis",
+      "openai",
+      "vercel-frontend",
+      "cloudflare-workers",
+      "github-actions",
+      "sentry",
+      "posthog",
+    ],
+  },
+
+  // ===== ML =====
+  {
+    id: "pytorch-training",
+    parentId: "ml",
+    name: "PyTorch training",
+    blurb: "Train models with GPU compute; tracked runs and artifacts.",
+    mode: "ai-stack",
+    rationale:
+      "Use Modal/Render/Fly with GPU SKUs (Modal is cheapest for spiky workloads, Render is simplest, Fly gives most control). HF stores artifacts; FastAPI serves checkpoints.",
+    techIds: [
+      "fastapi",
+      "huggingface",
+      "postgres",
+      "drizzle",
+      "docker",
+      "render-backend",
+      "github-actions",
+      "sentry",
+    ],
+  },
+  {
+    id: "inference-serving",
+    parentId: "ml",
+    name: "Inference serving",
+    blurb: "Production inference with autoscale, batching, and metrics.",
+    mode: "ai-stack",
+    rationale:
+      "FastAPI + Docker on Render or Fly. HF Inference for cold-start models, Sentry for error budgets, Grafana for latency histograms.",
+    techIds: [
+      "fastapi",
+      "huggingface",
+      "postgres",
+      "drizzle",
+      "docker",
+      "render-backend",
+      "github-actions",
+      "sentry",
+      "grafana",
+    ],
+  },
+  {
+    id: "finetune-lora",
+    parentId: "ml",
+    name: "Fine-tune (LoRA)",
+    blurb: "Cheap fine-tunes with adapter weights and a serving path.",
+    mode: "ai-stack",
+    rationale:
+      "Hugging Face PEFT for LoRA; FastAPI serves the merged adapter; GitHub Actions runs the training pipeline on a self-hosted GPU runner.",
+    techIds: [
+      "fastapi",
+      "huggingface",
+      "postgres",
+      "drizzle",
+      "docker",
+      "render-backend",
+      "github-actions",
+    ],
+  },
+  {
+    id: "compute-guide-only",
+    parentId: "ml",
+    name: "Compute guide only",
+    blurb: "No app — just the cheat-sheet for renting GPUs.",
+    mode: "blank-slate",
+    rationale:
+      "Use this preset to read the Compute Guide. Modal: per-second GPUs, generous free tier. Lambda Cloud: cheapest H100s. Vast.ai: spot. Colab: free T4 for prototyping.",
+    techIds: [],
+  },
+
+  // ===== APIs =====
+  {
+    id: "rest-stripe-style",
+    parentId: "apis",
+    name: "REST (Stripe-style)",
+    blurb: "Versioned REST API with idempotency, webhooks, and SDK-friendly errors.",
+    mode: "web-basic",
+    rationale:
+      "Hono is small enough to read in one sitting, Drizzle's SQL-first schema mirrors public API shape, Vercel keeps cold start under 50 ms.",
+    techIds: [
+      "hono",
+      "typescript",
+      "node-runtime",
+      "pnpm",
+      "postgres",
+      "drizzle",
+      "clerk",
+      "stripe",
+      "vercel-backend",
+      "github-actions",
+      "vitest",
+      "sentry",
+    ],
+  },
+  {
+    id: "graphql-relay",
+    parentId: "apis",
+    name: "GraphQL (Relay)",
+    blurb: "Type-safe schema with persistent queries and subscriptions.",
+    mode: "web-advanced",
+    rationale:
+      "Apollo + NestJS gives schema-first ergonomics with DI; Render keeps long-running subscriptions cheap.",
+    techIds: [
+      "apollo-graphql",
+      "nest",
+      "typescript",
+      "node-runtime",
+      "pnpm",
+      "postgres",
+      "drizzle",
+      "redis",
+      "clerk",
+      "render-backend",
+      "docker",
+      "github-actions",
+      "sentry",
+      "datadog",
+    ],
+  },
+  {
+    id: "trpc-monorepo",
+    parentId: "apis",
+    name: "tRPC monorepo",
+    blurb: "End-to-end typesafe API shared across web + mobile apps.",
+    mode: "web-basic",
+    rationale:
+      "tRPC removes the codegen step, Turborepo caches builds across packages, Drizzle types flow into the router signatures.",
+    techIds: [
+      "nextjs",
+      "trpc",
+      "hono",
+      "typescript",
+      "node-runtime",
+      "pnpm",
+      "turborepo",
+      "postgres",
+      "drizzle",
+      "clerk",
+      "vercel-frontend",
+      "vercel-backend",
+      "github-actions",
+      "vitest",
+      "sentry",
+    ],
+  },
+  {
+    id: "webhooks-only",
+    parentId: "apis",
+    name: "Webhooks only",
+    blurb: "Receive, verify, queue, and replay third-party webhooks.",
+    mode: "web-basic",
+    rationale:
+      "Hono validates signatures fast, RabbitMQ buffers replays, Drizzle stores idempotency keys.",
+    techIds: [
+      "hono",
+      "typescript",
+      "node-runtime",
+      "pnpm",
+      "postgres",
+      "drizzle",
+      "rabbitmq",
+      "stripe",
+      "vercel-backend",
+      "github-actions",
+      "sentry",
+    ],
+  },
+
+  // ===== YOUR OWN =====
+  {
+    id: "custom-blank",
+    parentId: "your-own",
+    name: "Custom (blank)",
+    blurb: "Start with nothing. Drop tech in by hand or via the AI assistant.",
+    mode: "blank-slate",
+    techIds: [],
+  },
+  {
+    id: "shuffle-edge",
+    parentId: "your-own",
+    name: "Shuffle: edge-first",
+    blurb: "Cloudflare-pilled stack: workers, pages, KV-style data.",
+    mode: "blank-slate",
+    rationale:
+      "Cloudflare Workers + Pages with Hono is the canonical edge stack. Add Turso (libSQL) when you need SQL near users.",
+    techIds: [
+      "nextjs",
+      "tailwind",
+      "typescript",
+      "hono",
+      "node-runtime",
+      "pnpm",
+      "postgres",
+      "drizzle",
+      "cloudflare-pages",
+      "cloudflare-workers",
+      "github-actions",
+      "sentry",
+      "posthog",
+    ],
+  },
+  {
+    id: "shuffle-classic",
+    parentId: "your-own",
+    name: "Shuffle: classic monolith",
+    blurb: "Rails or Django with a single Postgres. Boring. Works.",
+    mode: "blank-slate",
+    rationale:
+      "Sometimes the right answer is one process and one database. Rails ships ActiveRecord; Django ships the ORM and admin.",
+    techIds: [
+      "rails",
+      "postgres",
+      "redis",
+      "docker",
+      "render-backend",
+      "github-actions",
+      "sentry",
+    ],
+  },
+  {
+    id: "shuffle-bun",
+    parentId: "your-own",
+    name: "Shuffle: Bun-native",
+    blurb: "Bun runtime + package manager + bundler. Fewer moving parts.",
+    mode: "blank-slate",
+    rationale:
+      "Bun replaces Node + npm + ts-node. Hono runs natively; SQLite or Postgres for storage; Fly.io for deploy.",
+    techIds: [
+      "nextjs",
+      "tailwind",
+      "typescript",
+      "hono",
+      "bun-runtime",
+      "bun-package-manager",
+      "postgres",
+      "drizzle",
+      "flyio-backend",
+      "github-actions",
+      "vitest",
+      "sentry",
+    ],
+  },
+  {
+    id: "shuffle-go",
+    parentId: "your-own",
+    name: "Shuffle: Go services",
+    blurb: "Go backend, Next.js front end, k8s deploy.",
+    mode: "blank-slate",
+    rationale:
+      "Go for tight services with low memory; Kubernetes when you actually need it.",
+    techIds: [
+      "nextjs",
+      "tailwind",
+      "typescript",
+      "go",
+      "postgres",
+      "redis",
+      "docker",
+      "kubernetes",
+      "vercel-frontend",
+      "github-actions",
+      "sentry",
+      "datadog",
+    ],
+  },
+  {
+    id: "shuffle-python-fullstack",
+    parentId: "your-own",
+    name: "Shuffle: Python full-stack",
+    blurb: "Django for everything: server-rendered + REST + admin.",
+    mode: "blank-slate",
+    rationale:
+      "Django Templates + Django REST Framework keeps one language across the codebase.",
+    techIds: [
+      "django",
+      "tailwind",
+      "postgres",
+      "redis",
+      "docker",
+      "render-backend",
+      "github-actions",
+      "sentry",
+    ],
+  },
+];
+
+export const PRESET_MAP = Object.fromEntries(
+  PRESETS.map((preset) => [preset.id, preset]),
+) as Record<string, Preset>;
+
+export const PRESETS_BY_GROUP = PRESET_GROUPS.reduce<Record<PresetGroupId, Preset[]>>(
+  (acc, group) => {
+    acc[group.id] = PRESETS.filter((preset) => preset.parentId === group.id);
+    return acc;
+  },
+  {} as Record<PresetGroupId, Preset[]>,
+);

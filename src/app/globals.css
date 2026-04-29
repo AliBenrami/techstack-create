@@ -122,8 +122,25 @@
   }
   body {
     @apply bg-background text-foreground font-sans antialiased;
+    background-image:
+      radial-gradient(at 20% -10%, color-mix(in oklab, var(--color-primary) 6%, transparent) 0px, transparent 60%),
+      radial-gradient(at 90% 10%, color-mix(in oklab, var(--color-chart-1) 8%, transparent) 0px, transparent 55%),
+      radial-gradient(at 50% 100%, color-mix(in oklab, var(--color-chart-2) 6%, transparent) 0px, transparent 65%);
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
   }
   html {
     @apply font-sans;
+  }
+  /* React Flow inherits theme tokens. */
+  .react-flow__attribution {
+    display: none;
+  }
+  .react-flow__node {
+    cursor: grab;
+  }
+  .react-flow__node:active {
+    cursor: grabbing;
   }
 }

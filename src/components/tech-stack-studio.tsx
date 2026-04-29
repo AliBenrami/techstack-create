@@ -1,6 +1,8 @@
 "use client";
 
 import { startTransition, useDeferredValue, useMemo, useState } from "react";
+import { toast } from "sonner";
+
 import {
   Accordion,
   AccordionContent,
@@ -16,29 +18,49 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
 import { Separator } from "@/components/ui/separator";
-import { Textarea } from "@/components/ui/textarea";
+import { AnalysisFooter } from "@/components/analysis/analysis-footer";
+import { SidebarShell } from "@/components/sidebar/sidebar-shell";
+import { StackCanvas } from "@/components/canvas/stack-canvas";
+import { CatalogProvider } from "@/lib/catalog-context";
+import type { ResearchCatalog } from "@/lib/catalog.server";
 import { cn } from "@/lib/utils";
+import { type Preset } from "@/lib/presets";
 import {
   CATEGORY_ORDER,
   MODE_MAP,
   MODES,
   TECHNOLOGIES,
   TECHNOLOGY_MAP,
+  type CategoryId,
   type ProjectModeId,
   type TechnologyId,
 } from "@/lib/stack-data";
-import { buildStackSvg } from "@/lib/stack-svg";
+import { useStackStore } from "@/lib/stack-store";
 
 type RecommendationResponse = {
+  intent: "generate" | "optimize";
   mode: ProjectModeId;
   selectedIds: TechnologyId[];
+  added?: TechnologyId[];
+  removed?: TechnologyId[];
   rationale: string;
-  source: "gemini" | "heuristic";
+  source: "gemini" | "heuristic" | "deterministic";
 };
 
-const DEFAULT_MODE = "blank-slate";
+const OPTIMIZE_PATTERNS = [
+  /optimize/i,
+  /3d/i,
+  /webgl/i,
+  /three/i,
+  /cheapest|cheap |free.tier/i,
+  /cold.start/i,
+  /type.safe|typesafe/i,
+  /gpu|cuda|pytorch/i,
+];
+
+const isOptimizePrompt = (prompt: string) =>
+  OPTIMIZE_PATTERNS.some((regex) => regex.test(prompt));
 
 const normalize = (value: string) => value.toLowerCase().trim();
 
@@ -71,11 +93,22 @@ const fuzzyScore = (query: string, text: string) => {
   return -1;
 };
 
-export function TechStackStudio() {
-  const [mode, setMode] = useState<ProjectModeId>(DEFAULT_MODE);
-  const [selectedIds, setSelectedIds] = useState<TechnologyId[]>([
-    ...MODE_MAP[DEFAULT_MODE].defaults,
-  ]);
+export function TechStackStudio({ catalog }: { catalog: ResearchCatalog }) {
+  return (
+    <CatalogProvider catalog={catalog}>
+      <StudioInner />
+    </CatalogProvider>
+  );
+}
+
+function StudioInner() {
+  const mode = useStackStore((s) => s.mode);
+  const slots = useStackStore((s) => s.slots);
+  const activePresetId = useStackStore((s) => s.activePresetId);
+  const applyStack = useStackStore((s) => s.applyStack);
+  const addTechnology = useStackStore((s) => s.addTechnology);
+  const removeSlot = useStackStore((s) => s.removeSlot);
+
   const [searchTerm, setSearchTerm] = useState("");
   const [builderPrompt, setBuilderPrompt] = useState("");
   const [isGenerating, setIsGenerating] = useState(false);
@@ -84,9 +117,17 @@ export function TechStackStudio() {
 
   const deferredSearchTerm = useDeferredValue(normalize(searchTerm));
 
+  const selectedIdSet = useMemo(
+    () => new Set(slots.map((s) => s.technologyId)),
+    [slots],
+  );
+
   const selectedTechnologies = useMemo(
-    () => selectedIds.map((id) => TECHNOLOGY_MAP[id]).filter(Boolean),
-    [selectedIds],
+    () =>
+      slots
+        .map((s) => TECHNOLOGY_MAP[s.technologyId])
+        .filter(Boolean),
+    [slots],
   );
 
   const visibleCategories = useMemo(
@@ -116,11 +157,6 @@ export function TechStackStudio() {
     [deferredSearchTerm, mode],
   );
 
-  const stackSvg = useMemo(
-    () => buildStackSvg({ mode, technologies: selectedTechnologies }),
-    [mode, selectedTechnologies],
-  );
-
   const selectedCountByCategory = useMemo(() => {
     return CATEGORY_ORDER.reduce<Record<string, number>>((counts, category) => {
       counts[category.id] = selectedTechnologies.filter(
@@ -130,36 +166,50 @@ export function TechStackStudio() {
     }, {});
   }, [selectedTechnologies]);
 
+  const applyPreset = (preset: Preset) => {
+    startTransition(() => {
+      applyStack({
+        mode: preset.mode,
+        technologyIds: preset.techIds,
+        presetId: preset.id,
+      });
+    });
+    setGeneratorNote("");
+    setOpenSections([]);
+    toast.success(`Applied "${preset.name}"`, {
+      description: preset.blurb,
+    });
+  };
+
   const handleModeChange = (nextMode: ProjectModeId) => {
-    setMode(nextMode);
-    setSelectedIds([...MODE_MAP[nextMode].defaults]);
+    applyStack({
+      mode: nextMode,
+      technologyIds: [...MODE_MAP[nextMode].defaults],
+    });
     setGeneratorNote("");
     setOpenSections([]);
   };
 
   const toggleTechnology = (technologyId: TechnologyId) => {
-    setSelectedIds((current) =>
-      current.includes(technologyId)
-        ? current.filter((item) => item !== technologyId)
-        : [...current, technologyId],
-    );
+    const tech = TECHNOLOGY_MAP[technologyId];
+    if (!tech) return;
+    const occupant = slots.find((s) => s.category === tech.category);
+
+    if (occupant?.technologyId === technologyId) {
+      removeSlot(tech.category as CategoryId);
+    } else {
+      addTechnology(technologyId);
+    }
   };
 
   const resetSelection = () => {
-    setSelectedIds([...MODE_MAP[mode].defaults]);
+    applyStack({
+      mode,
+      technologyIds: [...MODE_MAP[mode].defaults],
+    });
     setSearchTerm("");
     setGeneratorNote("");
     setOpenSections([]);
-  };
-
-  const exportSvg = () => {
-    const blob = new Blob([stackSvg], { type: "image/svg+xml;charset=utf-8" });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement("a");
-    link.href = url;
-    link.download = `${mode}-stack-atlas.svg`;
-    link.click();
-    URL.revokeObjectURL(url);
   };
 
   const applyRecommendation = async () => {
@@ -169,108 +219,133 @@ export function TechStackStudio() {
     }
 
     setIsGenerating(true);
+    const intent: "generate" | "optimize" = isOptimizePrompt(builderPrompt)
+      ? "optimize"
+      : "generate";
 
     try {
       const response = await fetch("/api/recommend", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ mode, prompt: builderPrompt }),
+        body: JSON.stringify({
+          intent,
+          mode,
+          prompt: builderPrompt,
+          selectedIds: slots.map((s) => s.technologyId),
+        }),
       });
 
       if (!response.ok) {
-        throw new Error("Request failed");
+        const errBody = (await response.json().catch(() => null)) as
+          | { error?: string }
+          | null;
+        throw new Error(errBody?.error ?? "Request failed");
       }
 
       const result = (await response.json()) as RecommendationResponse;
 
       startTransition(() => {
-        setMode(result.mode);
-        setSelectedIds(result.selectedIds);
+        applyStack({
+          mode: result.mode,
+          technologyIds: result.selectedIds,
+        });
       });
 
-      setGeneratorNote(
-        `${result.source === "gemini" ? "Gemini" : "Heuristic"} recommendation ready.`,
-      );
-    } catch {
-      setGeneratorNote("Recommendation unavailable.");
+      setGeneratorNote(result.rationale);
+      const sourceLabel =
+        result.source === "gemini"
+          ? "Gemini"
+          : result.source === "deterministic"
+            ? "DB"
+            : "Heuristic";
+      const intentLabel =
+        result.intent === "optimize" ? "Optimization" : "Recommendation";
+      const deltaSummary =
+        result.intent === "optimize"
+          ? `+${result.added?.length ?? 0}, -${result.removed?.length ?? 0}`
+          : `${result.selectedIds.length} services`;
+      toast.success(`${intentLabel} (${sourceLabel}) — ${deltaSummary}`, {
+        description: result.rationale,
+      });
+    } catch (error) {
+      const message =
+        error instanceof Error ? error.message : "Recommendation unavailable.";
+      setGeneratorNote(message);
     } finally {
       setIsGenerating(false);
     }
   };
 
   return (
-    <main className="mx-auto grid min-h-screen w-full max-w-7xl grid-cols-1 gap-4 p-4 xl:grid-cols-[220px_minmax(0,1fr)]">
-      <aside className="order-2 flex flex-col gap-4 xl:sticky xl:top-4 xl:order-1 xl:self-start">
+    <main className="mx-auto grid min-h-screen w-full max-w-[1440px] grid-cols-1 gap-4 p-4 xl:grid-cols-[300px_minmax(0,1fr)]">
+      <SidebarShell
+        activePresetId={activePresetId || null}
+        builderPrompt={builderPrompt}
+        generatorNote={generatorNote}
+        isGenerating={isGenerating}
+        onApplyPreset={applyPreset}
+        onBuilderPromptChange={setBuilderPrompt}
+        onGenerate={applyRecommendation}
+        onReset={resetSelection}
+        onSearchTermChange={setSearchTerm}
+        searchTerm={searchTerm}
+        selectedCount={selectedTechnologies.length}
+      />
+
+      <section className="order-1 flex flex-col gap-4 xl:order-2">
         <Card size="sm">
-          <CardHeader>
-            <CardTitle>Mode</CardTitle>
-            <CardDescription>Start custom. Presets are examples.</CardDescription>
-          </CardHeader>
-          <CardContent className="flex flex-col gap-2">
+          <CardContent className="flex flex-wrap items-center gap-1.5 pt-3 pb-3">
+            <span className="mr-1 text-[10px] font-semibold tracking-[0.18em] uppercase text-muted-foreground">
+              Mode
+            </span>
             {MODES.map((entry) => (
               <Button
                 key={entry.id}
                 onClick={() => handleModeChange(entry.id)}
+                size="sm"
                 variant={entry.id === mode ? "default" : "outline"}
               >
-                {entry.id === "blank-slate" ? "Custom stack" : entry.name}
+                {entry.id === "blank-slate" ? "Custom" : entry.name}
               </Button>
             ))}
+            <Badge className="ml-auto" variant="outline">
+              {MODE_MAP[mode].name}
+            </Badge>
           </CardContent>
         </Card>
 
-        <Card size="sm">
-          <CardHeader>
-            <CardTitle>Generate</CardTitle>
-          </CardHeader>
-          <CardContent className="flex flex-col gap-3">
-            <Textarea
-              onChange={(event) => setBuilderPrompt(event.target.value)}
-              placeholder="Describe the stack"
-              rows={6}
-              value={builderPrompt}
-            />
-            <Button disabled={isGenerating} onClick={applyRecommendation}>
-              {isGenerating ? "Generating..." : "Generate stack"}
-            </Button>
-            {generatorNote ? (
-              <CardDescription>{generatorNote}</CardDescription>
-            ) : null}
-          </CardContent>
-        </Card>
+        <StackCanvas />
 
-        <Card size="sm">
-          <CardHeader>
-            <CardTitle>Tools</CardTitle>
-          </CardHeader>
-          <CardContent className="flex flex-col gap-3">
-            <Input
-              onChange={(event) => setSearchTerm(event.target.value)}
-              placeholder="Filter technologies"
-              value={searchTerm}
-            />
-            <Button onClick={resetSelection} variant="outline">
-              Reset
-            </Button>
-          </CardContent>
-        </Card>
+        <AnalysisFooter />
 
-      </aside>
-
-      <section className="order-1 flex flex-col gap-4 xl:order-2">
         {visibleCategories.length === 0 ? (
           <Card>
             <CardHeader>
               <CardTitle>No matches</CardTitle>
             </CardHeader>
             <CardContent>
-              <CardDescription>Try a different filter or reset the current mode.</CardDescription>
+              <CardDescription>
+                Try a different filter or reset the current mode.
+              </CardDescription>
             </CardContent>
           </Card>
         ) : null}
 
         <Card>
-          <CardContent className="pt-4">
+          <CardHeader>
+            <div className="flex items-center justify-between gap-3">
+              <div className="flex flex-col">
+                <CardTitle>Catalog</CardTitle>
+                <CardDescription>
+                  Click a technology to add or replace it on the canvas.
+                </CardDescription>
+              </div>
+              <Badge variant="outline">
+                {selectedTechnologies.length} on canvas
+              </Badge>
+            </div>
+          </CardHeader>
+          <CardContent>
             <Accordion
               className="gap-0"
               multiple
@@ -293,7 +368,7 @@ export function TechStackStudio() {
                   <AccordionContent>
                     <div className="grid gap-2 md:grid-cols-2 xl:grid-cols-3">
                       {category.technologies.map((technology) => {
-                        const selected = selectedIds.includes(technology.id);
+                        const selected = selectedIdSet.has(technology.id);
 
                         return (
                           <Button
@@ -306,7 +381,9 @@ export function TechStackStudio() {
                             <span
                               className={cn(
                                 "mr-3 flex size-8 shrink-0 items-center justify-center rounded-md border",
-                                selected ? "border-primary-foreground/20" : "border-border",
+                                selected
+                                  ? "border-primary-foreground/20"
+                                  : "border-border",
                               )}
                             >
                               <svg
@@ -316,16 +393,24 @@ export function TechStackStudio() {
                               >
                                 <path
                                   d={technology.icon.path}
-                                  fill={selected ? "currentColor" : `#${technology.icon.hex}`}
+                                  fill={
+                                    selected
+                                      ? "currentColor"
+                                      : `#${technology.icon.hex}`
+                                  }
                                 />
                               </svg>
                             </span>
                             <span className="flex min-w-0 flex-col gap-1">
-                              <span className="truncate text-sm font-medium">{technology.name}</span>
+                              <span className="truncate text-sm font-medium">
+                                {technology.name}
+                              </span>
                               <span
                                 className={cn(
                                   "line-clamp-2 text-xs leading-5",
-                                  selected ? "text-primary-foreground/80" : "text-muted-foreground",
+                                  selected
+                                    ? "text-primary-foreground/80"
+                                    : "text-muted-foreground",
                                 )}
                               >
                                 {technology.summary}
@@ -335,43 +420,13 @@ export function TechStackStudio() {
                         );
                       })}
                     </div>
-                    {index < visibleCategories.length - 1 ? <Separator className="mt-4" /> : null}
+                    {index < visibleCategories.length - 1 ? (
+                      <Separator className="mt-4" />
+                    ) : null}
                   </AccordionContent>
                 </AccordionItem>
               ))}
             </Accordion>
-          </CardContent>
-        </Card>
-
-        <Separator />
-
-        <Card>
-          <CardHeader>
-            <div className="flex items-center justify-between gap-3">
-              <CardTitle>{MODE_MAP[mode].name}</CardTitle>
-              <Badge variant="outline">{selectedTechnologies.length} selected</Badge>
-            </div>
-          </CardHeader>
-          <CardContent className="flex flex-col gap-4">
-            <Button
-              disabled={selectedTechnologies.length === 0}
-              onClick={exportSvg}
-              variant="outline"
-            >
-              Download SVG
-            </Button>
-            <div
-              aria-label={MODE_MAP[mode].name}
-              className="hidden overflow-hidden rounded-lg border md:block"
-              dangerouslySetInnerHTML={{ __html: stackSvg }}
-            />
-            <div className="flex flex-wrap gap-2 md:hidden">
-              {selectedTechnologies.map((technology) => (
-                <Badge key={technology.id} variant="outline">
-                  {technology.name}
-                </Badge>
-              ))}
-            </div>
           </CardContent>
         </Card>
       </section>
